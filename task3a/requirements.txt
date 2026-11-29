@@ -1,0 +1,9 @@
+# Install the PyTorch wheel for the local accelerator before these packages.
+numpy==1.26.4
+scipy==1.13.1
+POT==0.9.5
+torchcfm==1.0.7
+torchdiffeq==0.2.5
+monai==1.4.0
+matplotlib>=3.8
+PyMuPDF>=1.23

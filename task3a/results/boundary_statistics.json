@@ -1,0 +1,161 @@
+{
+  "maps": 16800,
+  "scenes": 800,
+  "manifest_sha256": "7803eabbdef455c69a643b20a3d0d4a7f4ee5ce70128f676fb789901df8adafc",
+  "mask_sha256": "383af4738e4fe2afb62e202e094588fd879da28ff45ae5b1482ed1c14f58dcd2",
+  "ap_archive_sha256": "3237639339c4d5d75c46577f40d9671bd46ec712fbf660437b82aae97d97d8c1",
+  "shadow_attenuation_db": 10,
+  "sharp_db": 6,
+  "near_m": 20,
+  "far_m": 50,
+  "pixels": {
+    "all": {
+      "valid": 256180113,
+      "beam_minus_truth_db_sum": 371364448.1129265,
+      "strong_shadow": 39247679,
+      "bright_eligible": 251545539,
+      "bright": 5994385,
+      "bright_at_same_beam_ridge": 842192,
+      "bright_retained_in_residual": 3062387
+    },
+    "los": {
+      "valid": 201307449,
+      "beam_minus_truth_db_sum": -432080742.77646637,
+      "strong_shadow": 3391295,
+      "bright_eligible": 200590047,
+      "bright": 4980919,
+      "bright_at_same_beam_ridge": 826377,
+      "bright_retained_in_residual": 2316357
+    },
+    "nlos": {
+      "valid": 54872664,
+      "beam_minus_truth_db_sum": 803445190.8893929,
+      "strong_shadow": 35856384,
+      "bright_eligible": 50955492,
+      "bright": 1013466,
+      "bright_at_same_beam_ridge": 15815,
+      "bright_retained_in_residual": 746030
+    },
+    "near_building": {
+      "valid": 15580047,
+      "beam_minus_truth_db_sum": 151513883.05573654,
+      "strong_shadow": 6936300,
+      "bright_eligible": 11237100,
+      "bright": 111086,
+      "bright_at_same_beam_ridge": 5176,
+      "bright_retained_in_residual": 60918
+    },
+    "far_building": {
+      "valid": 218171310,
+      "beam_minus_truth_db_sum": 112314908.46092224,
+      "strong_shadow": 24879954,
+      "bright_eligible": 218011605,
+      "bright": 5150608,
+      "bright_at_same_beam_ridge": 779062,
+      "bright_retained_in_residual": 2601571
+    },
+    "near_los": {
+      "valid": 4638795,
+      "beam_minus_truth_db_sum": -26898217.92063141,
+      "strong_shadow": 114919,
+      "bright_eligible": 3980970,
+      "bright": 50546,
+      "bright_at_same_beam_ridge": 4492,
+      "bright_retained_in_residual": 20130
+    },
+    "far_los": {
+      "valid": 186150951,
+      "beam_minus_truth_db_sum": -347293041.2711487,
+      "strong_shadow": 3084131,
+      "bright_eligible": 186094944,
+      "bright": 4521489,
+      "bright_at_same_beam_ridge": 768318,
+      "bright_retained_in_residual": 2131344
+    },
+    "near_nlos": {
+      "valid": 10941252,
+      "beam_minus_truth_db_sum": 178412100.97636795,
+      "strong_shadow": 6821381,
+      "bright_eligible": 7256130,
+      "bright": 60540,
+      "bright_at_same_beam_ridge": 684,
+      "bright_retained_in_residual": 40788
+    },
+    "far_nlos": {
+      "valid": 32020359,
+      "beam_minus_truth_db_sum": 459607949.7320709,
+      "strong_shadow": 21795823,
+      "bright_eligible": 31916661,
+      "bright": 629119,
+      "bright_at_same_beam_ridge": 10744,
+      "bright_retained_in_residual": 470227
+    }
+  },
+  "edges": {
+    "all": {
+      "scored": 501286716,
+      "sharp": 148896444,
+      "residual_sharp": 119898685,
+      "beam_sharp": 87190109,
+      "shadow_front": 31467716
+    },
+    "inside_los": {
+      "scored": 392824656,
+      "sharp": 107154084,
+      "residual_sharp": 75109447,
+      "beam_sharp": 69012677,
+      "shadow_front": 11702878
+    },
+    "inside_nlos": {
+      "scored": 98688198,
+      "sharp": 35849213,
+      "residual_sharp": 38742648,
+      "beam_sharp": 16158531,
+      "shadow_front": 16058641
+    },
+    "los_transition": {
+      "scored": 9773862,
+      "sharp": 5893147,
+      "residual_sharp": 6046590,
+      "beam_sharp": 2018901,
+      "shadow_front": 3706197
+    },
+    "near_building": {
+      "scored": 29451051,
+      "sharp": 13390505,
+      "residual_sharp": 14725108,
+      "beam_sharp": 6821932,
+      "shadow_front": 4586617
+    },
+    "far_building": {
+      "scored": 428215515,
+      "sharp": 118304122,
+      "residual_sharp": 86913267,
+      "beam_sharp": 70610016,
+      "shadow_front": 21851580
+    }
+  },
+  "localization": {
+    "los_transition": {
+      "scored": 9773862,
+      "truth_sharp": 5893147,
+      "shadow_front": 3706197
+    },
+    "near_building": {
+      "scored": 29451051,
+      "truth_sharp": 13390505,
+      "shadow_front": 4586617
+    },
+    "building_footprint_transition": {
+      "scored": 0,
+      "truth_sharp": 0,
+      "shadow_front": 0
+    },
+    "beam_sharp": {
+      "scored": 87190109,
+      "truth_sharp": 58093402,
+      "shadow_front": 6605228,
+      "same_sign_truth_sharp": 51803480
+    }
+  }
+}

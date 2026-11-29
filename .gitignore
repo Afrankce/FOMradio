@@ -4,3 +4,7 @@ __pycache__/
 ac/runs/*/*.pt
 *.npz
 .DS_Store
+task3a_runs/
+/task3a/**/*.pt
+/task3a/**/*.npy
+/task3a/**/logs_btcv/

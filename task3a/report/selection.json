@@ -1,0 +1,430 @@
+{
+  "test_manifest_sha256": "7803eabbdef455c69a643b20a3d0d4a7f4ee5ce70128f676fb789901df8adafc",
+  "indices": [
+    13668,
+    3268,
+    9668,
+    11085,
+    14285,
+    16685,
+    14104,
+    3704,
+    10104,
+    10904,
+    16504,
+    13883,
+    3483,
+    9883,
+    10683,
+    16283,
+    13717,
+    3317,
+    9717,
+    10517,
+    16117,
+    14378,
+    3978,
+    10378,
+    11178,
+    16778,
+    13702,
+    3302,
+    9702,
+    10502,
+    16102,
+    13858,
+    3458,
+    9858,
+    10658,
+    16258,
+    13740,
+    3340,
+    9740,
+    10540,
+    16140,
+    14113,
+    3713,
+    10113,
+    10913,
+    16513,
+    14074,
+    3674,
+    10074,
+    10874,
+    16474
+  ],
+  "pages": [
+    {
+      "scene": "u69",
+      "title": "Cross-array",
+      "queries": [
+        {
+          "index": 13668,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3268,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0.0
+        },
+        {
+          "index": 9668,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0.0
+        }
+      ]
+    },
+    {
+      "scene": "u686",
+      "title": "Cross-angle",
+      "queries": [
+        {
+          "index": 11085,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 14285,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 16685,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u505",
+      "title": "Sparse building coverage",
+      "queries": [
+        {
+          "index": 14104,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3704,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 10104,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10904,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16504,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u284",
+      "title": "Sparse building coverage",
+      "queries": [
+        {
+          "index": 13883,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3483,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 9883,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10683,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16283,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u118",
+      "title": "Sparse building coverage",
+      "queries": [
+        {
+          "index": 13717,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3317,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 9717,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10517,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16117,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u779",
+      "title": "Medium building coverage",
+      "queries": [
+        {
+          "index": 14378,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3978,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 10378,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 11178,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16778,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u103",
+      "title": "Medium building coverage",
+      "queries": [
+        {
+          "index": 13702,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3302,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 9702,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10502,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16102,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u259",
+      "title": "Medium building coverage",
+      "queries": [
+        {
+          "index": 13858,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3458,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 9858,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10658,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16258,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u141",
+      "title": "Dense building coverage",
+      "queries": [
+        {
+          "index": 13740,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3340,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 9740,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10540,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16140,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u514",
+      "title": "Dense building coverage",
+      "queries": [
+        {
+          "index": 14113,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3713,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 10113,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10913,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16513,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    },
+    {
+      "scene": "u475",
+      "title": "Dense building coverage",
+      "queries": [
+        {
+          "index": 14074,
+          "rows": 8,
+          "cols": 8,
+          "angle": 0
+        },
+        {
+          "index": 3674,
+          "rows": 16,
+          "cols": 16,
+          "angle": 0
+        },
+        {
+          "index": 10074,
+          "rows": 16,
+          "cols": 32,
+          "angle": 0
+        },
+        {
+          "index": 10874,
+          "rows": 8,
+          "cols": 8,
+          "angle": -28
+        },
+        {
+          "index": 16474,
+          "rows": 8,
+          "cols": 8,
+          "angle": 21
+        }
+      ]
+    }
+  ]
+}

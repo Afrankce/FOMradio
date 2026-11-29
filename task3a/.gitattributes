@@ -1,0 +1,11 @@
+# These bytes are part of the archived checkpoint identities.
+/batching.py -text
+/checkpoint.py -text
+/dataset.py -text
+/task3a.py -text
+/task3a_models.py -text
+/train_reference.py -text
+/train_gradient_ot.py -text
+/train_source_controls.py -text
+/ot_pair.py -text
+/vendor/** -text

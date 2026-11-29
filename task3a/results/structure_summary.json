@@ -1,0 +1,271 @@
+{
+  "maps": 16800,
+  "scenes": 800,
+  "configurations": 21,
+  "overall": {
+    "ap_independent": {
+      "sharp_edges": 148896444,
+      "sharp_detected": 25967277,
+      "sharp_recall": 0.17439823478927408,
+      "tv_ratio": 0.43653075247928347,
+      "nlos_sharp_amplitude_ratio": 0.17519390694143955,
+      "bright_band_pixels": 5994385,
+      "bright_band_mae_db": 9.716160431585564,
+      "bright_band_bias_db": -9.296915634115805,
+      "bright_band_maps": 16800,
+      "strong_shadow_pixels": 39247679,
+      "strong_shadow_mae_db": 10.656964653844776,
+      "strong_shadow_bias_db": 8.792342454763647,
+      "strong_shadow_maps": 16800
+    },
+    "ap_ot": {
+      "sharp_edges": 148896444,
+      "sharp_detected": 26724638,
+      "sharp_recall": 0.1794847296688966,
+      "tv_ratio": 0.44235903287310946,
+      "nlos_sharp_amplitude_ratio": 0.1756434109194742,
+      "bright_band_pixels": 5994385,
+      "bright_band_mae_db": 9.459682799026016,
+      "bright_band_bias_db": -8.996991958275729,
+      "bright_band_maps": 16800,
+      "strong_shadow_pixels": 39247679,
+      "strong_shadow_mae_db": 11.12031787340041,
+      "strong_shadow_bias_db": 9.431267580777442,
+      "strong_shadow_maps": 16800
+    },
+    "ap_gradient_ot": {
+      "sharp_edges": 148896444,
+      "sharp_detected": 27007277,
+      "sharp_recall": 0.18138295498850193,
+      "tv_ratio": 0.44569787027135765,
+      "nlos_sharp_amplitude_ratio": 0.17721458690664882,
+      "bright_band_pixels": 5994385,
+      "bright_band_mae_db": 9.378475679523921,
+      "bright_band_bias_db": -8.898390135829194,
+      "bright_band_maps": 16800,
+      "strong_shadow_pixels": 39247679,
+      "strong_shadow_mae_db": 11.21065548728362,
+      "strong_shadow_bias_db": 9.418652468550482,
+      "strong_shadow_maps": 16800
+    }
+  },
+  "by_density": {
+    "Dense": {
+      "ap_independent": {
+        "sharp_edges": 48922437,
+        "sharp_detected": 4546661,
+        "sharp_recall": 0.09293611027594557,
+        "tv_ratio": 0.36558308121577354,
+        "nlos_sharp_amplitude_ratio": 0.15927099726986219,
+        "bright_band_pixels": 1958149,
+        "bright_band_mae_db": 12.52537098847564,
+        "bright_band_bias_db": -12.111204257957644,
+        "bright_band_maps": 5586,
+        "strong_shadow_pixels": 20698843,
+        "strong_shadow_mae_db": 10.864958681515127,
+        "strong_shadow_bias_db": 8.967588264288024,
+        "strong_shadow_maps": 5586
+      },
+      "ap_ot": {
+        "sharp_edges": 48922437,
+        "sharp_detected": 4327074,
+        "sharp_recall": 0.08844763804386932,
+        "tv_ratio": 0.3594264707995726,
+        "nlos_sharp_amplitude_ratio": 0.156153288932479,
+        "bright_band_pixels": 1958149,
+        "bright_band_mae_db": 11.472061133243333,
+        "bright_band_bias_db": -10.870585091632611,
+        "bright_band_maps": 5586,
+        "strong_shadow_pixels": 20698843,
+        "strong_shadow_mae_db": 12.087854968751076,
+        "strong_shadow_bias_db": 10.688989955306187,
+        "strong_shadow_maps": 5586
+      },
+      "ap_gradient_ot": {
+        "sharp_edges": 48922437,
+        "sharp_detected": 4450136,
+        "sharp_recall": 0.09096308918543858,
+        "tv_ratio": 0.36399994175900247,
+        "nlos_sharp_amplitude_ratio": 0.15821067298170594,
+        "bright_band_pixels": 1958149,
+        "bright_band_mae_db": 11.244568999686777,
+        "bright_band_bias_db": -10.58328117308784,
+        "bright_band_maps": 5586,
+        "strong_shadow_pixels": 20698843,
+        "strong_shadow_mae_db": 12.17049963069375,
+        "strong_shadow_bias_db": 10.732303126968466,
+        "strong_shadow_maps": 5586
+      }
+    },
+    "Medium": {
+      "ap_independent": {
+        "sharp_edges": 50025006,
+        "sharp_detected": 8720942,
+        "sharp_recall": 0.17433165325357483,
+        "tv_ratio": 0.44690552800804445,
+        "nlos_sharp_amplitude_ratio": 0.19468976358648563,
+        "bright_band_pixels": 2055792,
+        "bright_band_mae_db": 9.764035643436232,
+        "bright_band_bias_db": -9.345686634753656,
+        "bright_band_maps": 5607,
+        "strong_shadow_pixels": 13259837,
+        "strong_shadow_mae_db": 10.275944473422426,
+        "strong_shadow_bias_db": 8.247114424008693,
+        "strong_shadow_maps": 5607
+      },
+      "ap_ot": {
+        "sharp_edges": 50025006,
+        "sharp_detected": 8953805,
+        "sharp_recall": 0.17898658522899527,
+        "tv_ratio": 0.453517209519724,
+        "nlos_sharp_amplitude_ratio": 0.19895617141247882,
+        "bright_band_pixels": 2055792,
+        "bright_band_mae_db": 9.729844160272268,
+        "bright_band_bias_db": -9.286351350027237,
+        "bright_band_maps": 5607,
+        "strong_shadow_pixels": 13259837,
+        "strong_shadow_mae_db": 10.058735894123135,
+        "strong_shadow_bias_db": 7.942846693934908,
+        "strong_shadow_maps": 5607
+      },
+      "ap_gradient_ot": {
+        "sharp_edges": 50025006,
+        "sharp_detected": 8975784,
+        "sharp_recall": 0.17942594549613847,
+        "tv_ratio": 0.45621575643403195,
+        "nlos_sharp_amplitude_ratio": 0.19999782913068126,
+        "bright_band_pixels": 2055792,
+        "bright_band_mae_db": 9.656878209143207,
+        "bright_band_bias_db": -9.211249524883637,
+        "bright_band_maps": 5607,
+        "strong_shadow_pixels": 13259837,
+        "strong_shadow_mae_db": 10.166924498193454,
+        "strong_shadow_bias_db": 7.8779144713123666,
+        "strong_shadow_maps": 5607
+      }
+    },
+    "Sparse": {
+      "ap_independent": {
+        "sharp_edges": 49949001,
+        "sharp_detected": 12699674,
+        "sharp_recall": 0.25425281278398343,
+        "tv_ratio": 0.4975344925112554,
+        "nlos_sharp_amplitude_ratio": 0.21345059297586605,
+        "bright_band_pixels": 1980444,
+        "bright_band_mae_db": 6.8888781048524415,
+        "bright_band_bias_db": -6.463682537178673,
+        "bright_band_maps": 5607,
+        "strong_shadow_pixels": 5288999,
+        "strong_shadow_mae_db": 10.798206836425017,
+        "strong_shadow_bias_db": 9.473425835170548,
+        "strong_shadow_maps": 5607
+      },
+      "ap_ot": {
+        "sharp_edges": 49949001,
+        "sharp_detected": 13443759,
+        "sharp_recall": 0.2691497073184707,
+        "tv_ratio": 0.5146474367290378,
+        "nlos_sharp_amplitude_ratio": 0.22416147980011633,
+        "bright_band_pixels": 1980444,
+        "bright_band_mae_db": 7.189519043863808,
+        "bright_band_bias_db": -6.844122579905392,
+        "bright_band_maps": 5607,
+        "strong_shadow_pixels": 5288999,
+        "strong_shadow_mae_db": 9.995247812697913,
+        "strong_shadow_bias_db": 8.240649162995508,
+        "strong_shadow_maps": 5607
+      },
+      "ap_gradient_ot": {
+        "sharp_edges": 49949001,
+        "sharp_detected": 13581357,
+        "sharp_recall": 0.2719044771285816,
+        "tv_ratio": 0.5173893638663764,
+        "nlos_sharp_amplitude_ratio": 0.22436251812472865,
+        "bright_band_pixels": 1980444,
+        "bright_band_mae_db": 7.244395411687686,
+        "bright_band_bias_db": -6.907704446731199,
+        "bright_band_maps": 5607,
+        "strong_shadow_pixels": 5288999,
+        "strong_shadow_mae_db": 10.07093879576386,
+        "strong_shadow_bias_db": 8.140317185757535,
+        "strong_shadow_maps": 5607
+      }
+    }
+  },
+  "pilot_test_maps": 51,
+  "pilot_roundtrip_deltas": {
+    "ap_independent": {
+      "sharp_recall": -5.101249168390498e-05,
+      "tv_ratio": -2.923151875555696e-07,
+      "nlos_sharp_amplitude_ratio": -9.127862484192839e-07,
+      "bright_band_mae_db": -1.2823513575455081e-05,
+      "bright_band_bias_db": -5.439598801615375e-06,
+      "strong_shadow_mae_db": 0.00016071092845315604,
+      "strong_shadow_bias_db": 0.0002441401861030812
+    },
+    "ap_ot": {
+      "sharp_recall": 2.7631766328778395e-05,
+      "tv_ratio": 5.304051695631529e-07,
+      "nlos_sharp_amplitude_ratio": -7.814714847453885e-08,
+      "bright_band_mae_db": -6.359504074993083e-05,
+      "bright_band_bias_db": 5.223236017570798e-05,
+      "strong_shadow_mae_db": 2.081102529416512e-05,
+      "strong_shadow_bias_db": -2.6005179215360386e-05
+    },
+    "ap_gradient_ot": {
+      "sharp_recall": 1.4878643407795211e-05,
+      "tv_ratio": -4.005154947139822e-07,
+      "nlos_sharp_amplitude_ratio": 4.0089309938373674e-07,
+      "bright_band_mae_db": -6.678939281101748e-05,
+      "bright_band_bias_db": 5.254907475116255e-05,
+      "strong_shadow_mae_db": 2.9079309125989994e-05,
+      "strong_shadow_bias_db": 2.3569441189863483e-05
+    }
+  },
+  "inference_runtimes": [
+    [
+      "NVIDIA GeForce RTX 3090",
+      "2.5.1+cu121",
+      "gpu0"
+    ],
+    [
+      "NVIDIA GeForce RTX 3090",
+      "2.5.1+cu121",
+      "gpu1"
+    ],
+    [
+      "NVIDIA GeForce RTX 3090",
+      "2.5.1+cu121",
+      "gpu2"
+    ],
+    [
+      "NVIDIA GeForce RTX 3090",
+      "2.5.1+cu121",
+      "gpu3"
+    ]
+  ],
+  "protocol": {
+    "test_manifest_sha256": "7803eabbdef455c69a643b20a3d0d4a7f4ee5ce70128f676fb789901df8adafc",
+    "full_test_csv_sha256": "5fcb1a0125ceaefc99dd64ad76111d343a4a55584edf31b7dd553129edfade2b",
+    "checkpoint_sha256": {
+      "ap_independent": "d5692896b2743a9e821da9f4ed331f4841b3730b61b56821cde62d3bac7caf37",
+      "ap_ot": "3bfda8f957b35e17b2000368e5c43de824d061ed02b623a3ab12e7e4852a6f67",
+      "ap_gradient_ot": "136d96b834048aced7637813cef831354a57be1c95ee37325ed030da2981c243"
+    },
+    "native_grid": 128,
+    "seed": 42,
+    "prior_source": "task3a-prior",
+    "integration": {
+      "method": "euler",
+      "steps": 8
+    },
+    "target_observations": 0,
+    "strong_shadow_db": 10,
+    "bright_band_min_prominence_db": 6,
+    "bright_band_min_truth_quantile": 0.75,
+    "bright_band_definition": "same four normals, two flank radii, and three-point tangent run as the 51-case pilot",
+    "sharp_edge_db": 6,
+    "sharp_edge_definition": "adjacent valid horizontal/vertical receiver pairs, same sign and location",
+    "aggregation": "pixel-weighted mean after pooling masks; edge measures are pooled counts or gradient sums"
+  }
+}

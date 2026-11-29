@@ -1,0 +1,266 @@
+{
+  "maps": 16800,
+  "configurations": 21,
+  "checkpoints": {
+    "ap_independent": {
+      "name": "checkpoint_best_05000_d5692896b2743a9e.pt",
+      "step": 5000,
+      "sha256": "d5692896b2743a9e821da9f4ed331f4841b3730b61b56821cde62d3bac7caf37"
+    },
+    "b_independent": {
+      "name": "checkpoint_best_05000_7d6b79fb3c84c66e.pt",
+      "step": 5000,
+      "sha256": "7d6b79fb3c84c66ecbd30cef536a8f69c1459050b2c8ce7422196cbb6a1ef284"
+    },
+    "ap_ot": {
+      "name": "checkpoint_best_05000_3bfda8f957b35e17.pt",
+      "step": 5000,
+      "sha256": "3bfda8f957b35e17b2000368e5c43de824d061ed02b623a3ab12e7e4852a6f67"
+    },
+    "radioflow_lite": {
+      "step": 5000,
+      "split": "validation",
+      "prior_loss": 0.010538540492338084,
+      "checkpoint": "checkpoint_best_05000_20a37f64eb107a55.pt",
+      "count": 7200,
+      "pairing": "independent",
+      "checkpoint_sha256": "20a37f64eb107a55fa9fa188a794e4da89b575494bb3c4591a90dc4a923c800c"
+    },
+    "ap_beam": {
+      "step": 4000,
+      "split": "validation",
+      "prior_loss": 4.624464807574652e-05,
+      "checkpoint": "checkpoint_best_04000_b9d8c5479c1e27f0.pt",
+      "count": 7200,
+      "pairing": "independent",
+      "checkpoint_sha256": "b9d8c5479c1e27f0e0c95ac135e1bccb7c1e35a93e842383aa837f4569161470"
+    },
+    "ap_gradient_ot": {
+      "step": 5000,
+      "split": "validation",
+      "prior_loss": 0.024525656773545075,
+      "checkpoint": "checkpoint_best_05000_136d96b834048ace.pt",
+      "count": 7200,
+      "pairing": "ot",
+      "checkpoint_sha256": "136d96b834048aced7637813cef831354a57be1c95ee37325ed030da2981c243"
+    }
+  },
+  "overall": {
+    "ap_independent": {
+      "mae_db": 5.472623198954832,
+      "rmse_db": 7.436066860514027,
+      "native_mae_db": 6.404723952510589,
+      "native_rmse_db": 8.746043526697743,
+      "los_mae_db": 5.330899718780871,
+      "los_rmse_db": 7.154333503336215,
+      "nlos_mae_db": 10.709592723250962,
+      "nlos_rmse_db": 13.656488262760995
+    },
+    "b_independent": {
+      "mae_db": 5.349223200437568,
+      "rmse_db": 7.325005005271662,
+      "native_mae_db": 6.299912108769609,
+      "native_rmse_db": 8.654354939055747,
+      "los_mae_db": 5.218761909931773,
+      "los_rmse_db": 7.04972055852047,
+      "nlos_mae_db": 10.665193670021033,
+      "nlos_rmse_db": 13.609888747738092
+    },
+    "ap_ot": {
+      "mae_db": 5.564868463703564,
+      "rmse_db": 7.5166177128042495,
+      "native_mae_db": 6.486503757257684,
+      "native_rmse_db": 8.816715718714763,
+      "los_mae_db": 5.328771101239476,
+      "los_rmse_db": 7.152490328461671,
+      "nlos_mae_db": 10.563650498162442,
+      "nlos_rmse_db": 13.496202884694133
+    },
+    "ap_gradient_ot": {
+      "mae_db": 5.581661346001284,
+      "rmse_db": 7.542664906836691,
+      "native_mae_db": 6.502240907288479,
+      "native_rmse_db": 8.835285561566364,
+      "los_mae_db": 5.331489743061973,
+      "los_rmse_db": 7.15444857707238,
+      "nlos_mae_db": 10.623845193973384,
+      "nlos_rmse_db": 13.558972854249694
+    },
+    "ap_beam": {
+      "mae_db": 7.978095416639532,
+      "rmse_db": 10.256862978935242,
+      "native_mae_db": 8.71937162981147,
+      "native_rmse_db": 11.269733191331227,
+      "los_mae_db": 8.15615905395576,
+      "los_rmse_db": 10.300598510532152,
+      "nlos_mae_db": 11.844443289751098,
+      "nlos_rmse_db": 15.250256464680035
+    },
+    "radioflow_lite": {
+      "mae_db": 10.49742071282296,
+      "rmse_db": 13.1208459011146,
+      "native_mae_db": 11.284330585059665,
+      "native_rmse_db": 21.414636771849224,
+      "los_mae_db": 10.189398897318613,
+      "los_rmse_db": 15.234834496123451,
+      "nlos_mae_db": 23.74722027415321,
+      "nlos_rmse_db": 56.94544121123496
+    }
+  },
+  "compiled_macro_values": {
+    "LoSAtten": "-2.15",
+    "NLoSAtten": "14.64",
+    "LoSShadow": "1.68",
+    "NLoSShadow": "65.34",
+    "CrossSharpCoverage": "3.96",
+    "CrossShadowCoverage": "11.78",
+    "BeamSharpCoverage": "34.79",
+    "BeamSharpPrecision": "59.41",
+    "NearSharpCoverage": "8.99",
+    "LoSBeamBand": "16.59",
+    "NLoSBeamBand": "1.56",
+    "AllBeamBand": "14.05",
+    "LoSResidualBand": "46.50",
+    "NLoSResidualBand": "73.61",
+    "APEdgeRecall": "17.44",
+    "APTV": "43.65",
+    "APNLoSAmplitude": "17.52",
+    "GradWins": "7,753",
+    "GradLosses": "9,047",
+    "RFLiteRimPixelShare": "4.09",
+    "RFLiteRimErrorShare": "87.02"
+  },
+  "visual_scenes": [
+    {
+      "scene": "u69",
+      "title": "Cross-array",
+      "indices": [
+        13668,
+        3268,
+        9668
+      ]
+    },
+    {
+      "scene": "u686",
+      "title": "Cross-angle",
+      "indices": [
+        11085,
+        14285,
+        16685
+      ]
+    },
+    {
+      "scene": "u505",
+      "title": "Sparse building coverage",
+      "indices": [
+        14104,
+        3704,
+        10104,
+        10904,
+        16504
+      ]
+    },
+    {
+      "scene": "u284",
+      "title": "Sparse building coverage",
+      "indices": [
+        13883,
+        3483,
+        9883,
+        10683,
+        16283
+      ]
+    },
+    {
+      "scene": "u118",
+      "title": "Sparse building coverage",
+      "indices": [
+        13717,
+        3317,
+        9717,
+        10517,
+        16117
+      ]
+    },
+    {
+      "scene": "u779",
+      "title": "Medium building coverage",
+      "indices": [
+        14378,
+        3978,
+        10378,
+        11178,
+        16778
+      ]
+    },
+    {
+      "scene": "u103",
+      "title": "Medium building coverage",
+      "indices": [
+        13702,
+        3302,
+        9702,
+        10502,
+        16102
+      ]
+    },
+    {
+      "scene": "u259",
+      "title": "Medium building coverage",
+      "indices": [
+        13858,
+        3458,
+        9858,
+        10658,
+        16258
+      ]
+    },
+    {
+      "scene": "u141",
+      "title": "Dense building coverage",
+      "indices": [
+        13740,
+        3340,
+        9740,
+        10540,
+        16140
+      ]
+    },
+    {
+      "scene": "u514",
+      "title": "Dense building coverage",
+      "indices": [
+        14113,
+        3713,
+        10113,
+        10913,
+        16513
+      ]
+    },
+    {
+      "scene": "u475",
+      "title": "Dense building coverage",
+      "indices": [
+        14074,
+        3674,
+        10074,
+        10874,
+        16474
+      ]
+    }
+  ],
+  "visual_power_range_db": [
+    -170.0,
+    -70.0
+  ],
+  "visual_error_range_db": [
+    0.0,
+    25.0
+  ],
+  "radioflow_lite_display_cases_rim": {
+    "rim_pixels": 1893,
+    "pixels": 46318,
+    "rim_squared_error": 48033227.2100353,
+    "squared_error": 55198875.29515843
+  }
+}

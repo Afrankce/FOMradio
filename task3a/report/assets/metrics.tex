@@ -1,0 +1,61 @@
+\newcommand{\OverallRows}{
+AP & 5,000 & 5.473 & 7.436 & 6.405 & 5.331 & 10.710 & 13.656 \\
+B & 5,000 & \textbf{5.349} & \textbf{7.325} & \textbf{6.300} & \textbf{5.219} & 10.665 & 13.610 \\
+Pixel OT & 5,000 & 5.565 & 7.517 & 6.487 & 5.329 & \textbf{10.564} & \textbf{13.496} \\
+Gradient OT & 5,000 & 5.582 & 7.543 & 6.502 & 5.331 & 10.624 & 13.559 \\
+AP + Beam & 4,000 & 7.978 & 10.257 & 8.719 & 8.156 & 11.844 & 15.250 \\
+RadioFlow-Lite & 5,000 & 10.497 & 13.121 & 11.284 & 10.189 & 23.747 & 56.945 \\
+}
+\newcommand{\DensityRows}{
+低覆盖率 & 5,607 & 4.118 & 3.971 & 4.200 & 4.201 & 6.060 & 8.323 \\
+中覆盖率 & 5,607 & 5.367 & 5.242 & 5.366 & 5.373 & 7.514 & 8.788 \\
+高覆盖率 & 5,586 & 6.939 & 6.841 & 7.134 & 7.176 & 10.369 & 14.396 \\
+}
+\newcommand{\ArrayRows}{
+$8\times 8$ & 6,400 & 5.546 & 5.361 & 5.709 & 5.709 & 7.505 & 10.783 \\
+$16\times 16$ & 9,600 & 5.441 & 5.356 & 5.485 & 5.511 & 8.253 & 10.363 \\
+$16\times 32$ & 800 & 5.266 & 5.170 & 5.371 & 5.406 & 8.468 & 9.822 \\
+}
+\newcommand{\RegionRows}{
+LoS & 201,307,449 & -2.15 & 1.68 & 2.48 \\
+NLoS & 54,872,664 & 14.64 & 65.34 & 1.99 \\
+$d\leq20$ m & 15,580,047 & 9.72 & 44.52 & 0.99 \\
+$d>50$ m & 218,171,310 & 0.51 & 11.40 & 2.36 \\
+LoS 内 $d\leq20$ m & 4,638,795 & -5.80 & 2.48 & 1.27 \\
+LoS 内 $d>50$ m & 186,150,951 & -1.87 & 1.66 & 2.43 \\
+NLoS 内 $d\leq20$ m & 10,941,252 & 16.31 & 62.35 & 0.83 \\
+NLoS 内 $d>50$ m & 32,020,359 & 14.35 & 68.07 & 1.97 \\
+}
+\newcommand{\EdgeRows}{
+LoS 内 & 392,824,656 & 27.28 & 19.12 \\
+NLoS 内 & 98,688,198 & 36.33 & 39.26 \\
+跨 LoS / NLoS 分界 & 9,773,862 & 60.29 & 61.86 \\
+至少一端 $d\leq20$ m & 29,451,051 & 45.47 & 50.00 \\
+两端均 $d>50$ m & 428,215,515 & 27.63 & 20.30 \\
+}
+\newcommand{\StructureRows}{
+AP & 9.716 & -9.297 & 10.657 & 17.44 & 43.65 \\
+Pixel OT & 9.460 & -8.997 & 11.120 & 17.95 & 44.24 \\
+Gradient OT & \textbf{9.378} & -8.898 & 11.211 & 18.14 & 44.57 \\
+}
+\newcommand{\LoSAtten}{-2.15}
+\newcommand{\NLoSAtten}{14.64}
+\newcommand{\LoSShadow}{1.68}
+\newcommand{\NLoSShadow}{65.34}
+\newcommand{\CrossSharpCoverage}{3.96}
+\newcommand{\CrossShadowCoverage}{11.78}
+\newcommand{\BeamSharpCoverage}{34.79}
+\newcommand{\BeamSharpPrecision}{59.41}
+\newcommand{\NearSharpCoverage}{8.99}
+\newcommand{\LoSBeamBand}{16.59}
+\newcommand{\NLoSBeamBand}{1.56}
+\newcommand{\AllBeamBand}{14.05}
+\newcommand{\LoSResidualBand}{46.50}
+\newcommand{\NLoSResidualBand}{73.61}
+\newcommand{\APEdgeRecall}{17.44}
+\newcommand{\APTV}{43.65}
+\newcommand{\APNLoSAmplitude}{17.52}
+\newcommand{\GradWins}{7,753}
+\newcommand{\GradLosses}{9,047}
+\newcommand{\RFLiteRimPixelShare}{4.09}
+\newcommand{\RFLiteRimErrorShare}{87.02}

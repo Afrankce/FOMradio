@@ -1,0 +1,369 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=18mm,top=19mm,bottom=18mm,headheight=13pt]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Times New Roman}
+\setCJKmainfont{Microsoft YaHei}
+\setmonofont{Consolas}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{caption,enumitem,fancyhdr,xcolor,placeins,needspace,hyperref}
+\definecolor{ink}{HTML}{182634}
+\definecolor{accent}{HTML}{146481}
+\definecolor{muted}{HTML}{455565}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={U6G Task 3(a) 无线电地图实验报告},pdfauthor={FOMRadio 实验记录}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}U6G Task 3(a) \enspace / \enspace FOMRadio}
+\fancyhead[R]{\small\color{muted}2026 年 11 月 29 日}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt,labelsep=space}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.65}
+\renewcommand{\textfraction}{.10}
+\setlength{\textfloatsep}{8pt plus 3pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 1pt}
+\setlist{leftmargin=1.5em,itemsep=4pt,topsep=4pt,parsep=0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\emergencystretch=2em
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\mask}{\mathbf 1}
+\newcommand{\tabnote}[1]{\par{\small\color{muted}#1}\par}
+\newcommand{\pct}[1]{#1\%}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Q}{>{\raggedright\arraybackslash}X}
+\input{assets/metrics.tex}
+
+\begin{document}
+\thispagestyle{fancy}
+{\color{accent}\small 实验报告 \enspace\textbar\enspace 跨天线配置盲预测\par}
+\vspace{5pt}
+{\color{ink}\fontsize{24}{32}\selectfont\bfseries U6G Task 3(a) 无线电地图实验报告\par}
+\vspace{4pt}
+{\large\color{muted}条件速度场、源场配对与局部传播结构\par}
+\vspace{7pt}
+
+\textbf{结果摘要。}
+六组方法在同一份 Test 的 16,800 张图上比较。关闭幅相门控的 B 组仍为 Fourier 算子，取得最低全图 MAE（5.349 dB）。梯度 OT 比像素 OT 更接近亮带中心的实测功率，改善 0.081 dB，同时全图与 NLoS 误差分别增加 0.017 和 0.060 dB。AP + Beam 与 RadioFlow-Lite 的全图 MAE 分别为 7.978 和 10.497 dB。全量几何统计显示，遮挡标签对强衰减有明显指示作用，而在 LoS/NLoS 几何分界上出现的功率跳变只占全部跳变的 \pct{\CrossSharpCoverage}。因此，本报告将局部传播边界的定位列为当前主要诊断方向。
+
+\section{对照设计}
+AP 指在多尺度 U 形 Fourier 速度场中启用幅相门控。原 AP 以多尺度 Matérn 场为起点，并按批索引独立配对。表~\ref{tab:design} 将主干、起点、配对方式和实验目的对应起来。
+
+\begin{table}[htbp]
+\centering
+\caption{六组方法采用相同的配置划分和三类有效输入。每组均完成 5,000 次更新。}
+\label{tab:design}
+\small
+\begin{tabularx}{\linewidth}{@{}L{27mm}L{24mm}L{22mm}L{19mm}Q@{}}
+\toprule
+组别 & 速度场 & 初始场 & 训练配对 & 要验证的问题 \\
+\midrule
+原 AP & 幅相门控 Fourier & 多尺度 Matérn & 独立 & 建立整图、几何分区和局部细节的参考。 \\
+B & Fourier，无门控 & 多尺度 Matérn & 独立 & 幅相门控是否改善跨配置重建。 \\
+像素 OT & 幅相门控 Fourier & 多尺度 Matérn & 精确 OT & 批内按像素距离重新配对是否改善 AP。 \\
+梯度 OT & 幅相门控 Fourier & 多尺度 Matérn & 精确 OT & 在同一配对框架加入差分代价后，亮带和阴影是否改善。 \\
+AP + Beam & 幅相门控 Fourier & 目标 Beam & 同查询 & 用已知的确定性方向图作为起点，检验较短端点差是否转化为更好的预测。 \\
+RadioFlow-Lite & 空间注意力 U-Net & 高斯白噪声 & 独立 & 检验采用公开 Lite 主干及其训练设计的系统表现。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+三类有效输入是发射机标记 \(T\)、建筑高度 \(H\) 和目标配置的 Beam Map \(B_{\rm map}\)。Beam Map 按天线配置解析计算，描述阵列方向性与直达覆盖的参考功率，可在推理时构造 \cite{u6g}。场景地图 \(Y\) 为对应配置的全传播仿真标签。两者在原生网格上对齐，由此可以测量遮挡衰减和局部形状差异。
+
+\FloatBarrier\Needspace{5\baselineskip}
+\section{数据划分与评估协议}
+U6G XL-MIMO Task 3(a) 按完整天线配置划分 Train、Dev 和 Test \cite{u6g}。每个配置使用同一批 800 个场景。Test 的 21 个未见配置均为 6.7 GHz，该频率也出现在 Train 中。因此主实验的外推范围是同场景、同频率的天线组合迁移，尤其是阵列尺寸和波束角组合变化。
+
+\begin{table}[htbp]
+\centering
+\caption{Task 3(a) 的实际数据划分。角度区间包含两端。}
+\label{tab:split}
+\small
+\begin{tabularx}{\linewidth}{@{}L{12mm}L{27mm}QQQ@{}}
+\toprule
+GHz & 阵列 & Train & Dev & Test \\
+\midrule
+1.8 & \(2\times2,\,2\times4,\,4\times4\) & 各 \(0^\circ\) & &\\
+2.6 & \(4\times8,\,8\times8\) & 各 \(0^\circ\) & &\\
+3.5 & \(8\times8\) & \(0^\circ\) & &\\
+4.9 & \(8\times8,\,8\times16\) & 各 \(0^\circ\) & &\\
+6.7 & \(32\times32\) & \(-32^\circ\) 至 \(27^\circ\)，步长 \(1^\circ\) & \(28^\circ\) 至 \(31^\circ\)，步长 \(1^\circ\) &\\
+6.7 & \(8\times16\) & & \(0^\circ\) &\\
+6.7 & \(16\times16\) & & \(-28^\circ\) 至 \(-17.5^\circ\)，步长 \(3.5^\circ\) & \(-14^\circ\) 至 \(24.5^\circ\)，步长 \(3.5^\circ\)\\
+6.7 & \(16\times32\) & & & \(0^\circ\)\\
+6.7 & \(8\times8\) & & & \(-28^\circ\) 至 \(21^\circ\)，步长 \(7^\circ\)\\
+\midrule
+\multicolumn{2}{@{}l}{配置数 / 图数} & 68 / 54,400 & 9 / 7,200 & 21 / 16,800\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{基于 RadioLSR 的 LoS 与 NLoS}
+区域划分沿用 Li 等人 \cite[式（17）--（18），第 3 页]{radiolsr} 的 RadioLSR 平均遮挡量。原文在第 5 页取阈值 \(\epsilon=10^{-6}\)。本实验在发射端和每个原生接收点之间取 512 个均匀的内部采样点。对于接收位置 \(p\)，设 \(t_m=m/513\)，
+\begin{equation}
+ S(p)=\frac{1}{512}\sum_{m=1}^{512}
+ \big[H\big(p_{\rm TX}+t_m(p-p_{\rm TX})\big)
+       -\big(z_{\rm TX}+t_m(z_{\rm RX}-z_{\rm TX})\big)\big]_+ .
+ \label{eq:blockage}
+\end{equation}
+其中 \([u]_+=\max(u,0)\)。\(p_{\rm TX}=(0,0)\)，发射和接收高度为 40 m 和 1.5 m。高度读取射线采样点所在的 \(5\times5\) m 栅格，接收点位于原生 \(128\times128\) 网格的 10 m 栅格中心。高度使用米制原始数据。记 \(M_{\rm nat}(p)=\mask[-300<Y(p)<0]\)，则
+\begin{equation}
+ M_{\rm LoS}=M_{\rm nat}\,\mask[S\le 10^{-6}],
+ \qquad M_{\rm NLoS}=M_{\rm nat}\,\mask[S>10^{-6}].
+\end{equation}
+同一场景的 21 个配置共享几何掩码。\code{mean_blockage} 只用射线和原始高度计算几何遮挡，功率标签参与有效点筛选与计分。这里的 NLoS 对应 RadioLSR 的 Shadow 几何区，强阴影这一功率形态另在第~\ref{sec:structure} 节定义。
+
+\FloatBarrier\Needspace{6\baselineskip}
+\section{共享数据流与 Fourier 对照}
+\subsection{数据接口与评分}
+\code{QueryLoader.inputs} 输出 \((T,H/445,\widetilde B,0,0,0)\)，前三个通道有效。\(T\) 在工作网格索引 \((127,127)\) 标记发射机。\(\widetilde B=\mathcal U((\operatorname{clip}(B_{\rm map},-300,0)+300)/300)\)，其中 \(\mathcal U\) 是对齐方式固定为 \code{align_corners=False} 的双线性上采样。标签由独立的 \code{training_targets} 接口读取。工作网格用有效权重插值，设 \(m=\mathcal U(M_{\rm nat})\)，则
+\begin{equation}
+ M_{256}=\mask[m>1-10^{-6}],\qquad
+ \widetilde Y=M_{256}
+ \frac{\mathcal U(M_{\rm nat}(Y+300)/300)}{\max(m,10^{-8})}.
+\end{equation}
+所有推理均采用零目标观测、8 步 Euler。整图工作网格以 \(300(\widehat{\widetilde Y}-\widetilde Y)\) 为误差。区域评分先用 \(300\widehat{\widetilde Y}-300\) 回到 dB，再对每个接收栅格对应的 \(2\times2\) 工作像素取均值，和其原生标签作差。均值用于栅格对齐。每个区域先逐图求 MAE 和 RMSE，再对有有效点的图取算术平均。无效标签和功率下限点按 \(M_{\rm nat}\) 排除。
+
+\subsection{条件流匹配与训练目标}
+在网格上令 \(Z\) 为源函数、\(\widetilde Y\) 为目标函数。训练采样 \(t\sim\mathcal U(0,1)\)，构造线性路径并回归速度。推理从源场起步，复用条件编码。
+\begin{align}
+ X_t &= (1-t)Z+t\widetilde Y,\qquad u_t=\widetilde Y-Z,\label{eq:fm}\\
+ X_{k+1} &= X_k+\tfrac18 v_\theta(X_k,k/8;c),\quad k=0,\ldots,7,\qquad
+ \widehat{\widetilde Y}=X_8 .
+\end{align}
+AP、B 与两组 OT 使用零均值、单位边际方差的多尺度 Matérn。三个相关长度为 2、8、32 个工作像素，\(\nu=1\)。对距离 \(r\)，实现等权混合三个 \((r/\ell)K_1(r/\ell)\) 协方差核，在 \(r=0\) 处取连续极限 1。\code{SourceSampler} 对扩展网格上的白噪声按协方差谱的平方根滤波，再裁剪到 \(256\times256\)。四组 Test 逐图使用同一份 Matérn 初始场。
+
+除 RadioFlow-Lite 外，所有组的损失为有效区域上的速度 MSE 与两级 Haar 细节误差之和：
+\begin{equation}
+ \mathcal L=\mathrm{MSE}_{M_{256}}(v_\theta-u_t)+0.05\mathcal L_{\mathrm{Haar},1}
+               +0.05\mathcal L_{\mathrm{Haar},2}.
+\end{equation}
+\code{detail_components} 先屏蔽无效速度误差，对有效 \(2\times2\) 区块平均池化，再提取逐级水平、垂直、对角细节。只累计完整有效区块内的细节平方误差。各组以 AdamW 训练 5,000 次更新，峰值学习率 \(10^{-3}\)，预热 500 步后余弦衰减，权重衰减 \(10^{-5}\)。全局批大小为 128，微批为 8。每 250 步按 7,200 张 Dev 图的掩码速度 MSE 选权重。
+
+\subsection{原 AP 与 B 的门控消融}
+\code{SourceObservationUNO("T0")} 使用算子宽度 32 的多尺度 U 形 Fourier 主干。五个尺度的状态通道为 \((32,64,128,256,256)\)，模态数为 \((12,12,8,4,4)\)，右侧和下侧的补零宽度为 \((9,5,3,2,1)\)。AP 在每个保留模态上将傅里叶卷积输出乘以
+\begin{equation}
+ g(k)=a(k)\exp(i\phi(k)),\qquad
+ a(k)=1+\tfrac12\tanh h_a(k),\qquad \phi(k)=\tfrac{\pi}{4}\tanh h_\phi(k).
+\end{equation}
+\code{SpectralGate} 使用当前状态频谱、对齐后的条件频谱、频率坐标和时间嵌入计算门控量，在实场约束所需的特殊频率列上取单位门。门控相位作用于网络特征。逆 FFT 后与局部投影和时间项组合。B 保留 Fourier、局部与时间通路，移除幅相门。该比较隔离的是门控设计。
+
+\Needspace{6\baselineskip}
+\section{起点与配对干预}
+\subsection{像素 OT 与梯度 OT}
+像素 OT 检查在固定 AP、源分布和训练目标时，从同批候选源函数中挑选与目标场代价更小的配对，能否降低最终重建误差。配对一侧是 \(128\) 个采样得到的 \(Z_i:\Omega_{256}\to\mathbb R\)，另一侧是 \(128\) 张有监督的目标图 \(\widetilde Y_j:\Omega_{256}\to\mathbb R\)。目标的条件 \(c_j=(T_j,H_j,\widetilde B_j)\) 和有效掩码 \(M_j\) 一直绑定于目标索引 \(j\)。
+\begin{align}
+ C^{\rm pix}_{ij} &=
+   \sum_{p\in\Omega_{256}} M_j(p)\big[Z_i(p)-\widetilde Y_j(p)\big]^2,
+   \label{eq:pixelot}\\
+ \pi^\star &\in \arg\min_{\pi\in\Pi(u,u)} \sum_{ij}\pi_{ij} C_{ij},
+ \qquad u=(1/128,\ldots,1/128).
+\end{align}
+\code{reorder_noise} 汇集全局批，在 rank 0 调用 \code{OTPlanSampler(method="exact")} 的精确离散传输求解和无放回选对，按目标顺序恢复配对，只重排源场，再分回各卡计算式~\eqref{eq:fm}。实现参考 SPL-OFM 的函数配对 \cite{ofm}。每个候选源是网格上的场，\(128\) 为批大小。
+
+梯度 OT 检验像素代价是否给局部空间变化分配了足够权重。用 \(E_j\) 表示水平和垂直相邻且两端有效的工作网格边，\(\Delta_e\) 是沿边的一阶差分。实现为
+\begin{equation}
+ C^{\rm grad}_{ij} = C^{\rm pix}_{ij}
+   +\lambda\,\frac{\|M_j\|_1}{\max(|E_j|,1)}
+     \sum_{e\in E_j}\big[\Delta_e Z_i-\Delta_e\widetilde Y_j\big]^2,\qquad
+ \lambda=1 .
+ \label{eq:gradot}
+\end{equation}
+\code{ot_pair.py} 的 \code{_masked_gradient_cost} 只用真实相邻边，无 FFT 周期跨边，按有效像素数与有效边数之比缩放。该项影响批内匹配，速度损失仍为原 MSE 加 Haar 项。梯度 OT 在 Dev 仍按像素 OT 配对计算速度 MSE，使 checkpoint 选择遵循原 OT 口径。Test 只从分配给该查询的 Matérn 起点积分，不使用目标图做配对。
+
+\subsection{AP + Beam}
+波束解析解已包含目标发射配置的空间覆盖趋势。AP + Beam 在同一 AP 速度场内将源函数直接设为该查询的归一化 Beam Map，以检验对齐的确定性起点能否减轻学习运输的难度。
+\begin{equation}
+ Z=\widetilde B,\qquad c=(T,H/445,\widetilde B,0,0,0),\qquad
+ X_t=(1-t)\widetilde B+t\widetilde Y,\qquad u_t=\widetilde Y-\widetilde B .
+\end{equation}
+\code{task3a_models.py} 的 \code{SourceField.sample} 返回条件张量的 \code{condition[:, 2:3]}。每个源与同一查询的目标直接配对。训练和推理都保留 Beam 条件通道，输出取 Euler 的终点整图，其位置与功率同时由流更新。此时 \(Z\mid c\) 为点质量，速度 MSE 对应 Beam 与目标间的路径，和 Matérn 路径上的 Dev MSE 使用了不同的监督速度。Beam 组在第 4,000 步选中权重，完整训练至第 5,000 步。
+
+\Needspace{6\baselineskip}
+\section{全量 Test 结果}
+\subsection{RadioFlow-Lite 系统对照}
+该组将公开 RadioFlow 主干 \cite{radioflow} 移植到 U6G Task 3(a)，测试空间 U-Net 加白噪声流匹配能否恢复局部结构。\code{build_model} 调用 \code{DiffUNet(con_channels=3, model_size="lite")}，通道配置为 \((32,32,64,128,256,32)\)。前三个输入通道进入条件编码器。速度 U-Net 接收 \(X_t\) 和同一组输入，通过各尺度条件特征、通道与空间注意力和时间嵌入输出单通道速度。
+
+源场 \(Z(p)\overset{\rm iid}{\sim}\mathcal N(0,1)\)，与目标按索引独立配对。训练用掩码速度 MSE，部分条件嵌入以 0.25 的概率置零，直接输入的 \(T,H,\widetilde B\) 保留。权重的指数滑动平均系数为 0.999，Dev 和 Test 使用 EMA 权重。适配器将 \(1\times1\) 自适应最大池化改为逐通道展平后的最大值，保持前向含义并支持确定性反传。Test 使用普通条件前向和 8 步 Euler。该组同时包含主干、源场及损失的变化，属于 U6G 系统对照。
+
+\begin{table}[htbp]
+\centering
+\caption{六组在 16,800 张 Test 图上的平均误差，单位 dB。每列最小值加粗。}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Dev 选中 & \multicolumn{2}{c}{工作网格} & \multicolumn{4}{c}{原生接收网格} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+组别 & 步数 & MAE & RMSE & MAE & LoS MAE & NLoS MAE & NLoS RMSE \\
+\midrule
+\OverallRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{主干与源场。}
+B 比原 AP 的全图 MAE 低 0.123 dB。AP + Beam 的 Dev 速度 MSE 降到 \(4.62\times10^{-5}\)，但其 Test 全图与 LoS MAE 分别比原 AP 高 2.505 和 2.825 dB。速度拟合更容易，跨配置终点误差仍偏大。RadioFlow-Lite 的全图 MAE 为 10.497 dB，原生 NLoS RMSE 达 56.945 dB。在三个中位覆盖率场景 u284、u103 和 u514 的 \(8\times8,\ 0^\circ\) 样例中，投影窗口含无效工作像素的原生接收点占有效点的 \pct{\RFLiteRimPixelShare}，却贡献该模型约 \pct{\RFLiteRimErrorShare} 的原生平方误差。对应图像见附录 A。
+
+\textbf{配对。}
+相对原 AP，像素 OT 的全图 MAE 增加 0.092 dB，NLoS MAE 降低 0.146 dB。加梯度代价后，相对像素 OT 的全图、NLoS MAE 增加 0.017、0.060 dB，分别有 \GradWins{} 张全图 MAE 改善和 \GradLosses{} 张变差。三组 AP 的结构结果见表~\ref{tab:structure}. 存档的像素 OT 与梯度 OT 分别在 RTX 4090 和 RTX 3090 上训练，AP + Beam 与 RadioFlow-Lite 在 AMD 平台完成训练。所报差值为 seed 42 的实际权重差值。
+
+\FloatBarrier\Needspace{5\baselineskip}
+\subsection{阵列、建筑密度与图像对照}
+表~\ref{tab:groups} 按阵列形状或建筑覆盖率汇总工作网格 MAE。覆盖率为高度图中正值像素的比例。场景按覆盖率与场景编号排序，再分为 267、267 和 266 个场景。梯度 OT 相对像素 OT 的 MAE 增量在高覆盖率组最大（0.042 dB），该组的亮带中心 MAE 同时改善 0.227 dB。局部结构变化可在整图均值中被较大的区域误差抵消。
+
+\begin{table}[htbp]
+\centering
+\caption{六组的分组全图 MAE，单位 dB。同一张图在两种分组中各出现一次。}
+\label{tab:groups}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+分组 & 图数 & AP & B & 像素 OT & 梯度 OT & AP + Beam & RF-Lite \\
+\midrule
+\ArrayRows
+\midrule
+\DensityRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{可视化。}附录 A 按旧版顺序保留 11 个场景和 51 个配置样例。每个场景用相邻两页分别展示预测功率与绝对误差，并共用配置顺序、方法列和有效掩码。两页均给出 LoS/NLoS 几何分区、Beam、GT 和六组预测的全图及区域 MAE。功率和绝对误差沿用旧版色标范围。
+
+\Needspace{6\baselineskip}
+\section{传播边界的全量统计}
+\label{sec:structure}
+几何遮挡可以解释区域的平均衰减。局部细节需要进一步问，哪对相邻接收点发生功率突变，以及亮带中心是否与配置的自由空间形状重合。本节使用同一份 16,800 张原生 GT、Beam 和场景几何。涉及预测误差、检出率和总变差的分析以原 AP 为主。统计只用 GT 与 Beam 均有效的位置，AP 的陡边与总变差来自全量原生有效接收点上的归档。
+
+\subsection{定义与计数口径}
+\textbf{强阴影与阴影边缘。}
+令功率残差 \(R(p)=Y(p)-B_{\rm map}(p)\)。强阴影集合为
+\(\mathcal S=\{p:B_{\rm map}(p)-Y(p)\ge 10~\mathrm{dB}\}\)。
+水平或垂直相邻两点的强阴影标签不同时，记为阴影边缘。
+\textbf{功率跳变。}
+在有效邻点 \(p,q\) 上，以 \(|Y(q)-Y(p)|\ge6~\mathrm{dB}\) 定义 GT 跳变，并用同一阈值测量 \(B_{\rm map}\) 和 \(R\) 的跳变。
+\textbf{亮带中心。}
+候选点的 \(Y(p)\) 必须位于该图有效功率的上四分位。对横、竖和两条对角法向，至少一个双侧半宽（一个或两个栅格步长）满足中心比两侧各高至少 6 dB，且沿相应切向至少三个连续候选点。Beam 使用自身功率四分位。残差形态保留 GT 的高功率候选门限。重合要求同一中心与同一个法向。
+
+\textbf{建筑关联。}
+接收点到最近正高度栅格中心的距离记作 \(d\)。近处为 \(d\le20\) m，远处为 \(d>50\) m。在边统计中，近处要求至少一端近，远处要求两端均远。原生占地由对应 \(2\times2\) 高度栅格任一正值确定，邻点占地状态不同形成占地边界。LoS/NLoS 分界以两端几何标签不同定义。率均基于实际有效位置计数，亮带率的分母要求具有完整局部邻域与连续候选检查所需的支持。
+
+\begin{table}[htbp]
+\centering
+\caption{几何、建筑距离与功率形态。衰减以 \(B_{\rm map}-Y\) 在有效接收点上的 dB 均值表示。}
+\label{tab:regions}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+区域 & 有效接收点 & 平均衰减 (dB) & 强阴影率 (\%) & 亮带中心率 (\%)\\
+\midrule
+\RegionRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+NLoS 平均比 Beam 低 \NLoSAtten{} dB，LoS 平均比 Beam 高 2.15 dB。强阴影率从 LoS 的 \pct{\LoSShadow} 上升到 NLoS 的 \pct{\NLoSShadow}。表~\ref{tab:regions} 中，NLoS 内近建筑与远建筑均存在强衰减，亮带则分布在两类几何区和不同建筑距离。几何标签对衰减程度的指示比对亮带位置的指示更直接。
+
+\FloatBarrier\Needspace{5\baselineskip}
+\subsection{几何分界与功率分界的空间重合}
+表~\ref{tab:edges} 给出在各类邻接关系下发生功率跳变的频率。图~\ref{fig:localization} 反向统计全部已发生的功率跳变和阴影边缘中，有多少被候选几何线索覆盖。前者回答哪里更容易发生跳变，后者回答给定线索能找到多少真实跳变。
+
+\begin{table}[htbp]
+\centering
+\caption{原生有效邻接边上的跳变率。各字段在同一条边上计算。}
+\label{tab:edges}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+邻接组 & 边数 & \(Y\) 跳变率 (\%) & \(Y-B_{\rm map}\) 跳变率 (\%)\\
+\midrule
+\EdgeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\linewidth]{assets/edge_localization.pdf}
+\caption{各线索对 GT 结构的覆盖率。每条横条以全部 GT 跳变或全部强阴影边缘为分母。Beam 跳变在此按幅度计数，线索之间允许重叠。}
+\label{fig:localization}
+\end{figure}
+
+LoS/NLoS 分界的 GT 跳变率为 60.29\%，约为 LoS 内的 2.2 倍。分界在全图只覆盖 \pct{\CrossSharpCoverage} 的 GT 跳变和 \pct{\CrossShadowCoverage} 的强阴影边缘。建筑占地跨边没有两个有效接收端点，因此建筑位置按距离评估。距建筑 20 m 的邻域覆盖 \pct{\NearSharpCoverage} 的 GT 跳变。
+
+以 Beam 跳变为提示，\pct{\BeamSharpPrecision} 可在同位置找到同符号的 GT 跳变。以全部 GT 跳变为分母时，覆盖率为 \pct{\BeamSharpCoverage}。GT 亮带与 Beam 在同中心、同法向重合的比例在 LoS 与 NLoS 分别为 \pct{\LoSBeamBand} 和 \pct{\NLoSBeamBand}。扣除 Beam 后，同位置同法向仍保持亮带的比例为 \pct{\LoSResidualBand} 和 \pct{\NLoSResidualBand}。亮带和阴影均按功率形态定义，逐条反射或绕射路径需要逐路径证据。
+
+\subsection{原 AP 的结构误差与 OT 的实际作用}
+原 AP 在同位置、同符号的 6 dB 跳变上检出率为 \pct{\APEdgeRecall}。预测总变差为真值的 \pct{\APTV}，NLoS 内 GT 陡边位置上的预测绝对差分总量约为真值的 \pct{\APNLoSAmplitude}。表~\ref{tab:structure} 表明，梯度配对改善了亮带误差和少数陡边，但效应远小于整体的局部恢复差距。
+
+\begin{table}[htbp]
+\centering
+\caption{全量 Test 的结构指标。MAE 和偏差按相应形态的像素池化，检出率按邻接边池化。}
+\label{tab:structure}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+方案 & 亮带 MAE (dB) & 亮带偏差 (dB) & 强阴影 MAE (dB) & 跳变检出率 (\%) & 总变差比 (\%)\\
+\midrule
+\StructureRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier\Needspace{17\baselineskip}
+\section{结论}
+\begin{enumerate}
+\item \textbf{当前证据优先指向传播细节的定位，支持保留 Fourier 主干继续诊断。}
+ B 保留 Fourier 算子、关闭幅相门控，取得最低全图误差。改用空间卷积的 RadioFlow-Lite 后，整图和 NLoS 误差均更大。此前独立的 padding 试验在同一 Fourier 主干比较 zero、reflect 和 circular，跨阵列全图 MAE 分别为 11.289、11.204 和 11.373 dB。reflect 相对 zero 的提升在图像内部（0.105 dB）大于外边界（0.025 dB）。这些结果削弱了 Fourier 主干或 FFT 外缘处理是主要失真来源的解释。Lite 系统同时改变训练设计，延拓试验也使用另一份划分且训练后端有差异，因此推断限于所比较的实现。
+
+\item \textbf{OT 代价影响细节表现，现有改变的收益有限。}
+ 像素 OT 比原 AP 更接近 NLoS 的真值功率，整图误差略高。梯度项进一步降低亮带中心 MAE（0.081 dB），将跳变检出率提高约 0.19 个百分点，同时使全图、NLoS 和强阴影 MAE 分别增加 0.017、0.060 和 0.090 dB。AP + Beam 也给出了较小的路径速度损失和较大的 Test 误差。当前结果支持把配对代价作为影响因素，将更大的误差缺口定位到局部传播信息与监督。
+
+\item \textbf{优先厘清的是场景内部功率边界的定位。}
+ LoS/NLoS 标签能提示会衰减多少。大量跳变和阴影边缘出现在这条几何分界以外，且 Beam 的陡边和亮带只覆盖标签中的一部分。因此，建筑与方向图提供区域级先验，精确的亮带、强阴影边缘位置仍需要可定位的传播线索。此处的边界是接收功率图内部的局部界面，与 FFT 计算域的外缘是两个物理含义不同的问题。
+\end{enumerate}
+
+\subsection*{数据与代码溯源}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}L{24mm}Q@{}}
+\toprule
+证据 & 复核位置 \\
+\midrule
+基础组训练 & \code{task3a/train_reference.py}、\code{vendor/cross_array/model.py}、\code{vendor/model/spectral_gate_uno.py} 和 \code{vendor/training/detail_losses.py}。\\
+梯度配对 & \code{task3a/ot_pair.py}，\code{train_gradient_ot.py} 中的 \code{--ot-gradient-weight}。选中权重 SHA-256 前缀 \code{136d96b834048ace}。\\
+新增两组 & \code{task3a/task3a_models.py}、RadioFlow 的 \code{model/model.py}，扩展训练入口 \code{train_source_controls.py} 的 SHA-256 前缀 \code{a32afa79876388b6a}。AP + Beam 和 RF-Lite 选中权重前缀 \code{b9d8c5479c1e27f0}、\code{20a37f64eb107a55}。\\
+分区与结果 & \code{task3a/radiolsr_regions.py}。对齐后 Test manifest SHA-256 前缀 \code{7803eabbdef455c6}，遮挡掩码前缀 \code{383af4738e4fe2af}。逐配置表及边界统计位于 \code{task3a/results}。\\
+历史延拓 & 独立 seed 42 试验的已归档结果。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{u6g} Xiaojie Li, Yu Han, Zhizheng Lu, Shi Jin, and Chao-Kai Wen.
+\emph{U6G XL-MIMO Radiomap Prediction: Multi-Config Dataset and Beam Map Approach}.
+\href{https://arxiv.org/abs/2603.06401v1}{arXiv:2603.06401v1}, 2026.
+\bibitem{radiolsr} Xiaojie Li, Yu Han, Han Fang, Shangqing Liu, Shi Jin, and Chao-Kai Wen.
+\emph{Rethinking Radiomap Blind Prediction with Limited Environment and Configuration Representations}.
+\href{https://arxiv.org/abs/2609.11255v1}{arXiv:2609.11255v1}, 2026.
+\bibitem{ofm} Yaozhong Shi, Zachary E. Ross, Domniki Asimaki, and Kamyar Azizzadenesheli.
+\emph{Stochastic Process Learning via Operator Flow Matching}.
+\href{https://arxiv.org/abs/2501.04126}{arXiv:2501.04126}, 2025.
+\bibitem{radioflow} Haozhe Jia et al.
+\emph{RadioFlow: Efficient Radio Map Construction Framework with Flow Matching}.
+\href{https://arxiv.org/abs/2510.09314}{arXiv:2510.09314}, 2025.
+\end{thebibliography}
+\end{document}
