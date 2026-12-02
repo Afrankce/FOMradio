@@ -7,17 +7,16 @@ from functools import lru_cache
 import json
 from pathlib import Path
 from statistics import fmean
+import sys
 
 import numpy as np
 import torch
-from torchdiffeq import odeint
 
 from checkpoint import checkpoint_sha256, load_checkpoint_weights, load_selected_checkpoint
 from dataset import QueryLoader, preprocess_target
 from power_structures import aggregate_structure, structure_counts
 from radiolsr_regions import native_power, native_support, protocol, score_region
 from task3a import dataset_configs, geometry, task3a_split_query
-from task3a_models import RADIOFLOW_FILES, SourceField, build_model, model_condition, resolve_source
 
 
 HERE = Path(__file__).resolve().parent
@@ -29,17 +28,21 @@ def config_key(query):
     return int(query["frequency_hz"]), *geometry(query), float(query["angle"])
 
 
-def read_test_manifest(path):
+def read_task3a_manifest(path, split):
     records = json.loads(path.read_bytes())
-    expected = {config_key(q): 800 for q in dataset_configs() if q["split"] == "test"}
+    expected = {config_key(q): 800 for q in dataset_configs() if q["split"] == split}
     queries = [record["query"] for record in records]
     if Counter(map(config_key, queries)) != expected:
-        raise ValueError("Expected 800 scenes for each of the 21 official Test configurations")
+        raise ValueError(f"Expected 800 scenes for each of the {len(expected)} official {split} configurations")
     if len({(q["scene"], *config_key(q)) for q in queries}) != len(queries):
-        raise ValueError("Duplicate Test scene/configuration pair")
-    if len({q["scene"] for q in queries}) != 800 or any(task3a_split_query(q) != "test" for q in queries):
-        raise ValueError("Unexpected Test scenes or configurations")
+        raise ValueError(f"Duplicate {split} scene/configuration pair")
+    if len({q["scene"] for q in queries}) != 800 or any(task3a_split_query(q) != split for q in queries):
+        raise ValueError(f"Unexpected {split} scenes or configurations")
     return records
+
+
+def read_test_manifest(path):
+    return read_task3a_manifest(path, "test")
 
 
 def load_visibility(path, manifest, records):
@@ -55,6 +58,8 @@ def load_visibility(path, manifest, records):
 
 
 def predict(model, condition, initial):
+    from torchdiffeq import odeint
+
     embedding = model.embed_model(condition)
 
     def velocity(t, state):
@@ -91,7 +96,7 @@ def summarize(rows):
     return result
 
 
-def evaluate(args, records, indices, visibility, model, variant, source, initial_fields):
+def evaluate(args, records, indices, visibility, predict_batch):
     loader = QueryLoader(args.dataset)
     @lru_cache(maxsize=21)
     def beam_values(relative_path):
@@ -112,13 +117,7 @@ def evaluate(args, records, indices, visibility, model, variant, source, initial
         queries = [item["query"] for item in batch]
         condition, _ = loader.inputs(queries, "cpu")
         condition = condition.to(args.device)
-        if initial_fields is None:
-            metadata = [{"scene_id": f"{q['scene']}|task3a-prior-{index}", "steering_deg": q["angle"]}
-                        for index, q in zip(batch_indices, queries)]
-            initial = source.sample(condition, metadata, "task3a-prior")
-        else:
-            initial = torch.from_numpy(initial_fields[batch_indices]).to(args.device)
-        prediction = predict(model, model_condition(variant, condition), initial)
+        prediction = predict_batch(condition, queries, batch_indices)
 
         native = np.stack([np.load(args.dataset / item["supervision"]["target"], allow_pickle=False)
                            for item in batch]).astype(np.float32, copy=False)
@@ -179,35 +178,77 @@ def main():
     if checkpoint_sha256(args.manifest.with_name("train.json")) != identity["manifest_sha256"]:
         raise ValueError("Checkpoint and Test manifest must belong to the same Task 3(a) split")
     variant, pairing, seed = identity["variant"], identity["pairing"], identity["seed"]
-    source_name = resolve_source(variant, identity.get("source"), pairing)
-    if variant == "radioflow":
-        actual = {path: checkpoint_sha256(args.radioflow_root / path) for path in RADIOFLOW_FILES}
-        if actual != identity["radioflow_code_sha256"]:
-            raise ValueError("RadioFlow implementation differs from the trained snapshot")
-    initial_fields = None
-    if args.initial_fields:
-        initial_fields = np.load(args.initial_fields, mmap_mode="r", allow_pickle=False)
-        if source_name != "MS" or initial_fields.shape != (len(records), 1, 256, 256):
-            raise ValueError("Fixed sources must be Matérn fields in full Test manifest order")
-        if initial_fields.dtype != np.float32:
-            raise ValueError("Fixed sources must use FP32")
     torch.set_num_threads(2)
-    model = build_model(variant, seed, args.radioflow_root).to(args.device).eval()
-    model.load_state_dict(checkpoint["ema" if variant == "radioflow" else "model"], strict=True)
+    if variant == "standard_fno":
+        sys.path.insert(0, str(HERE.parent))
+        from fno2d.model import INPUT_CHANNELS, StandardFNO2d, provenance
+
+        if args.initial_fields:
+            parser.error("Standard FNO consumes only TX, Height, and Beam maps")
+        if provenance() != identity["fno_reference"]:
+            raise ValueError("FNO implementation differs from the trained snapshot")
+        if checkpoint_sha256(HERE / "dataset.py") != identity["dataset_source_sha256"]:
+            raise ValueError("Dataset preprocessing differs from the trained snapshot")
+        if checkpoint_sha256(args.manifest.with_name("dev.json")) != identity["dev_manifest_sha256"]:
+            raise ValueError("Standard FNO checkpoint was selected with a different Dev manifest")
+        model = StandardFNO2d(identity.get("ablation", "full"))
+        saved_inputs = tuple(identity.get("input_channels", INPUT_CHANNELS["full"]))
+        if saved_inputs != model.input_channels:
+            raise ValueError("Checkpoint input channels differ from this FNO2d ablation")
+        model = model.to(args.device).eval()
+        model.load_state_dict(checkpoint["model"], strict=True)
+        source_specification = None
+        euler_steps = 0
+
+        def predict_batch(condition, _queries, _indices):
+            return model(model.select_maps(condition))
+    else:
+        from task3a_models import RADIOFLOW_FILES, SourceField, build_model, model_condition, resolve_source
+
+        source_name = resolve_source(variant, identity.get("source"), pairing)
+        if variant == "radioflow":
+            actual = {path: checkpoint_sha256(args.radioflow_root / path) for path in RADIOFLOW_FILES}
+            if actual != identity["radioflow_code_sha256"]:
+                raise ValueError("RadioFlow implementation differs from the trained snapshot")
+        initial_fields = None
+        if args.initial_fields:
+            initial_fields = np.load(args.initial_fields, mmap_mode="r", allow_pickle=False)
+            if source_name != "MS" or initial_fields.shape != (len(records), 1, 256, 256):
+                raise ValueError("Fixed sources must be Matérn fields in full Test manifest order")
+            if initial_fields.dtype != np.float32:
+                raise ValueError("Fixed sources must use FP32")
+        model = build_model(variant, seed, args.radioflow_root).to(args.device).eval()
+        model.load_state_dict(checkpoint["ema" if variant == "radioflow" else "model"], strict=True)
+        source = SourceField(source_name, seed)
+        source_specification = source.specification()
+        euler_steps = EULER_STEPS
+
+        def predict_batch(condition, queries, batch_indices):
+            if initial_fields is None:
+                metadata = [{"scene_id": f"{q['scene']}|task3a-prior-{index}", "steering_deg": q["angle"]}
+                            for index, q in zip(batch_indices, queries)]
+                initial = source.sample(condition, metadata, "task3a-prior")
+            else:
+                initial = torch.from_numpy(initial_fields[batch_indices]).to(args.device)
+            return predict(model, model_condition(variant, condition), initial)
+
     del checkpoint
-    source = SourceField(source_name, seed)
     args.out.mkdir(parents=True, exist_ok=True)
-    rows, details = evaluate(args, records, indices, visibility, model, variant, source, initial_fields)
+    rows, details = evaluate(args, records, indices, visibility, predict_batch)
     by_config = defaultdict(list)
     for row in rows:
         by_config[config_key(row)].append(row)
     configs = [dict(frequency_hz=f, rows=nx, cols=ny, angle=angle, **summarize(group))
                for (f, nx, ny, angle), group in sorted(by_config.items())]
     metadata = dict(test_manifest_sha256=checkpoint_sha256(args.manifest), masks_sha256=checkpoint_sha256(args.masks),
-                    checkpoint=selected, variant=variant, pairing=pairing, seed=seed, source=source.specification(),
+                    checkpoint=selected, variant=variant, pairing=pairing, seed=seed, source=source_specification,
                     ot_gradient_weight=identity.get("ot_gradient_weight", 0.0),
-                    target_observations=0, euler_steps=EULER_STEPS, working_grid=256, native_grid=128,
+                    target_observations=0, euler_steps=euler_steps, working_grid=256, native_grid=128,
                     region_protocol=protocol(), torch=torch.__version__, device=str(args.device))
+    if variant == "standard_fno":
+        metadata["fno_reference"] = identity["fno_reference"]
+        metadata["ablation"] = model.ablation
+        metadata["input_channels"] = list(model.input_channels)
     summary = dict(overall=summarize(rows), configurations=len(configs), protocol=metadata)
     write_csv(args.out / "per_map.csv", rows)
     write_csv(args.out / "per_config.csv", configs)

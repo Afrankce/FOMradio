@@ -1,0 +1,2 @@
+# Preserve the pinned reference source checksums across platforms.
+/reference/** -text

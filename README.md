@@ -1,6 +1,6 @@
 # FOMRadio · U6G Task 3(a) 无线电地图生成
 
-当前实验比较六种零目标观测的条件流匹配模型。所有方法以发射机标记、建筑高度和目标 Beam Map 为条件，在同一套 **16,800 张 Test 图** 上评估。实验改变 Fourier 幅相门控、源场、批内 OT 代价或速度网络。
+条件流匹配实验比较六种零目标观测的模型。所有方法以发射机标记、建筑高度和目标 Beam Map 为条件，在同一套 **16,800 张 Test 图** 上评估。实验改变 Fourier 幅相门控、源场、批内 OT 代价或速度网络。
 
 ## 全量 Test
 
@@ -22,6 +22,10 @@
 - [运行说明和公式](task3a/README.md) 包含三类训练入口、数据划分、LoS/NLoS 划分及检查点选择。
 - [21 个配置的结果](task3a/results/per_configuration.csv)、[边界定位统计](task3a/results/boundary_statistics.json)和[亮带、强阴影与陡边指标](task3a/results/structure_summary.json)。
 - [报告及图册代码](task3a/report/)按旧版顺序排版 11 个场景、51 个配置样例。每个场景两张横版页，展示预测功率和绝对误差，并标注全图、LoS、NLoS 的 MAE。
+
+## 标准 FNO2d 与输入消融
+
+[标准 FNO2d](fno2d/README.md)在同一套 Task 3(a) 划分上直接预测 Radio Map，包含完整输入、去 Height、去 TX 和去 Grid 四组。运行说明列出模型结构、数据准备、训练、Dev 选模及全量 Test 命令。
 
 ## 早期实验
 
